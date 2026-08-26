@@ -22,7 +22,7 @@ npm install
 npm start
 ```
 
-El servidor corre en `http://localhost:3000`.
+El servidor corre en `http://localhost:8000`.
 
 ## Endpoints
 
