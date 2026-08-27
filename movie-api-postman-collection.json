@@ -1,0 +1,94 @@
+{
+  "info": {
+    "name": "Movie API",
+    "description": "Colección para probar la API REST de películas (Node.js + Express + SQLite3). Antes de usar, configura la variable 'base_url' con la IP pública de tu VM.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "GET - Listar todas las películas",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/movies",
+          "host": ["{{base_url}}"],
+          "path": ["api", "movies"]
+        }
+      }
+    },
+    {
+      "name": "GET - Obtener película por ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/movies/1",
+          "host": ["{{base_url}}"],
+          "path": ["api", "movies", "1"]
+        }
+      }
+    },
+    {
+      "name": "POST - Crear película",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Interstellar\",\n  \"director\": \"Christopher Nolan\",\n  \"year\": 2014,\n  \"genre\": \"Ciencia ficción\",\n  \"rating\": 8.7\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/movies",
+          "host": ["{{base_url}}"],
+          "path": ["api", "movies"]
+        }
+      }
+    },
+    {
+      "name": "PUT - Actualizar película",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Interstellar (Edición especial)\",\n  \"director\": \"Christopher Nolan\",\n  \"year\": 2014,\n  \"genre\": \"Ciencia ficción\",\n  \"rating\": 9.0\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/movies/1",
+          "host": ["{{base_url}}"],
+          "path": ["api", "movies", "1"]
+        }
+      }
+    },
+    {
+      "name": "DELETE - Eliminar película",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/movies/1",
+          "host": ["{{base_url}}"],
+          "path": ["api", "movies", "1"]
+        }
+      }
+    }
+  ]
+}
