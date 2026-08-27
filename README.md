@@ -16,13 +16,6 @@ cd movie-api
 npm install
 ```
 
-## Uso
-
-```bash
-npm start
-```
-
-El servidor corre en `http://localhost:8000`.
 
 ## Endpoints
 
